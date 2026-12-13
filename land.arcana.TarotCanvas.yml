@@ -12,7 +12,7 @@ build-options:
   env:
     - BASEAPP_REMOVE_WEBENGINE=1
 finish-args:
-  - --share=network # Needed to download reference decks
+  - --share=network # Needed to download from catalog
   - --socket=wayland
   - --socket=fallback-x11
   - --share=ipc
@@ -26,8 +26,8 @@ modules:
 
     sources:
       - type: archive
-        url: https://github.com/arcanaland/tarot-canvas/releases/download/v1.10.1/tarot-canvas-1.10.1.tar.gz
-        sha256: 7c47c779b130fbbea44e0302ef7faa97e647f446302783d055dd9683121d979d
+        url: https://github.com/arcanaland/tarot-canvas/releases/download/v1.11.0/tarot-canvas-1.11.0.tar.gz
+        sha256: d1960e5a9363f865830df1d64d3af1a810d0cbc7c5c679a848052c618f8e72ef
 
         x-checker-data:
           type: json
@@ -37,3 +37,8 @@ modules:
             | .browser_download_url
           timestamp-query: .published_at
           is-main-source: true
+      - type: file
+        url: https://github.com/arcanaland/reference-decks/releases/download/rider-waite-smith/v2.2/rider-waite-smith-2.2.tarotdeck
+        sha256: ea720dad2e007ceef5d62cab782d94fe014c0c1d65f2b7796948a4ddc784cec1
+        dest: tarot_canvas/resources/reference-deck
+        dest-filename: rider-waite-smith.tarotdeck
